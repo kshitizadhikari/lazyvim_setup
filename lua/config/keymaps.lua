@@ -3,17 +3,15 @@ vim.keymap.set({ "n", "x", "o" }, "k", "k", { desc = "Up" })
 vim.keymap.set({ "n", "x", "o" }, "l", "j", { desc = "Down" })
 vim.keymap.set({ "n", "x", "o" }, ";", "l", { desc = "Right" })
 
--- Repeat last f/F/t/T search
+-- Repeat last f/F/t/T search (; is "right"). Use ` to jump to marks.
 vim.keymap.set({ "n", "x", "o" }, "'", ";", { desc = "Repeat last find" })
 
 vim.keymap.set("n", "<leader>fg", function()
   Snacks.picker.grep()
 end, { desc = "Grep" })
 
-vim.keymap.set("n", "<C-j>", "<C-w>h")
 vim.keymap.set("n", "<C-k>", "<C-w>k")
 vim.keymap.set("n", "<C-l>", "<C-w>j")
-vim.keymap.set("n", "<C-;>", "<C-w>l")
 
 -- ============================================================
 -- Window Navigation (Ctrl)
@@ -89,8 +87,3 @@ vim.keymap.set("n", "<C-:>", "<C-w>l", { desc = "Window Right (fallback)" })
 --
 -- vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 --
-vim.keymap.set("n", "'", "`", { remap = true })
-vim.keymap.set("n", "<Esc>", function()
-  vim.cmd("let @/ = ''")
-  vim.cmd("nohlsearch")
-end)
