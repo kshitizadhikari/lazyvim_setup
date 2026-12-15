@@ -3,9 +3,6 @@ vim.keymap.set({ "n", "x", "o" }, "k", "k", { desc = "Up" })
 vim.keymap.set({ "n", "x", "o" }, "l", "j", { desc = "Down" })
 vim.keymap.set({ "n", "x", "o" }, ";", "l", { desc = "Right" })
 
--- Repeat last f/F/t/T search (; is "right"). Use ` to jump to marks.
-vim.keymap.set({ "n", "x", "o" }, "'", ";", { desc = "Repeat last find" })
-
 vim.keymap.set("n", "<leader>fg", function()
   Snacks.picker.grep()
 end, { desc = "Grep" })
