@@ -236,6 +236,27 @@ return {
     },
   },
 
+  -- neotest (<leader>td) debugs Go tests through the same adapter, with .env.
+  {
+    "nvim-neotest/neotest",
+    optional = true,
+    opts = {
+      adapters = {
+        ["neotest-golang"] = {
+          dap_mode = "manual",
+          dap_manual_config = {
+            type = "go",
+            name = "Neotest: Debug test",
+            request = "launch",
+            mode = "test",
+            outputMode = "remote",
+            env = function() return M.env() end,
+          },
+        },
+      },
+    },
+  },
+
   {
     "mfussenegger/nvim-dap",
     optional = true,
